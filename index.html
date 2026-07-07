@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" id="layout-css" href="layout1.css">
+  <style>
+    #layout-btn { position: fixed; top: 12px; right: 12px; z-index: 9999; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <button id="layout-btn" onclick="cycleLayout()">Layout: 1</button>
+
+  <header>
+    <h1>Large Header Text</h1>
+    <h4>Smaller Header Text</h4>
+  </header>
+
+  <nav>
+    <ul>
+      <h3>Nav Bar</h3>
+      <li><a href="page1.html">Page 1</a></li>
+      <li><a href="page2.html">Page 2</a></li>
+      <li><a href="page3.html">Page 3</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <main>
+      <p id="p1">Main content, paragraph 1.</p>
+      <p id="p2">Main content, paragraph 2.</p>
+      <p id="p3">Main content, paragraph 3.</p>
+    </main>
+
+    <aside>
+      <p>Sidebar stuff.</p>
+    </aside>
+  </div>
+
+  <footer>
+    <p>
+      Footer stuff, small text. All rights reserved, your mileage may vary,
+      possible side effects include dizziness, bleeding from the eyes, death, etc.
+      We cannot be held responsible for the things we are responsible for.
+    </p>
+  </footer>
+
+  <script>
+    let layout = 1;
+    function cycleLayout() {
+      layout = (layout % 3) + 1;
+      document.getElementById('layout-css').href = 'layout' + layout + '.css';
+      document.getElementById('layout-btn').textContent = 'Layout: ' + layout;
+    }
+  </script>
+</body>
+</html>
